@@ -53,6 +53,13 @@ jobs:
             Pop-Location
           }
 
+      - name: Validate extension package
+        shell: pwsh
+        working-directory: extension
+        run: |
+          python scripts/package_zip.py
+          python scripts/validate_package.py
+
       - name: Upload E2E log
         if: always()
         uses: actions/upload-artifact@v4
