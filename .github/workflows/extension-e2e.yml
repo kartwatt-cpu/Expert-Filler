@@ -1,0 +1,63 @@
+name: Extension E2E
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # GitHub Actions cron uses UTC. This runs at 09:17 Hong Kong time.
+    - cron: "17 1 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: extension-e2e-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-e2e:
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run Edge extension E2E tests
+        shell: pwsh
+        run: |
+          $edgeCandidates = @(
+            "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
+            "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe"
+          )
+          $edgePath = $edgeCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+          if (-not $edgePath) {
+            throw "Microsoft Edge was not found in the standard Windows installation paths."
+          }
+
+          Push-Location extension
+          try {
+            ./scripts/run-test.ps1 -BrowserPath $edgePath
+          } finally {
+            Pop-Location
+          }
+
+      - name: Upload E2E log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-log-${{ github.run_id }}-${{ github.run_attempt }}
+          path: extension/log/*.log
+          if-no-files-found: warn
+          retention-days: 30

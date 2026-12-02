@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "简历填表助手 · ResumeFiller",
+  "version": "0.6.1",
+  "description": "点击输入框，从本地简历资料库选择并填入。适用于招聘网站、公司网申和 ATS 表单。",
+  "minimum_chrome_version": "119",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab"
+  ],
+  "action": {
+    "default_title": "简历填表助手",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/shared.js",
+        "content/matcher.js",
+        "content/filler.js",
+        "content/ui.js",
+        "content/content.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

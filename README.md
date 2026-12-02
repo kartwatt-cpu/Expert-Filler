@@ -41,7 +41,13 @@ No test account is required. The fake data is only for testing and must not be u
 
 ## Repository contents
 
-This repository hosts the public privacy policy and review test form for the ResumeFiller browser extension. The extension package is distributed through supported browser extension stores.
+This repository hosts the public privacy policy and review test form for the ResumeFiller browser extension, together with the extension source in [`extension/`](extension/). The extension package is distributed through supported browser extension stores.
+
+### Source and automated tests
+
+- Extension source and development instructions: [`extension/README.md`](extension/README.md)
+- Windows Edge E2E tests run on pushes, pull requests, manual dispatch, and daily at 09:17 Hong Kong time.
+- Test output is written to `extension/log/` locally. GitHub Actions retains each run's log artifact for 30 days. Logs are excluded from release packages.
 
 ## Contact
 

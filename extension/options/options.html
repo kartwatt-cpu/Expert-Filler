@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简历填表助手 · 资料库</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 3.75h7.2L19 8.55V19.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-14A1.75 1.75 0 0 1 6.75 3.75H7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M14 3.9v4.9h4.7M8.5 13h7M8.5 16.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="m15.1 17.4 1.4 1.4 2.8-2.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>简历填表助手</strong>
+          <span>ResumeFiller</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="资料库导航">
+        <button type="button" class="nav-item is-active" data-section="basic"><span class="nav-dot"></span>基本信息</button>
+        <button type="button" class="nav-item" data-section="education"><span class="nav-dot"></span>教育经历</button>
+        <button type="button" class="nav-item" data-section="work"><span class="nav-dot"></span>工作经历</button>
+        <button type="button" class="nav-item" data-section="projects"><span class="nav-dot"></span>项目经历</button>
+        <button type="button" class="nav-item" data-section="intention"><span class="nav-dot"></span>求职意向</button>
+        <button type="button" class="nav-item" data-section="qa"><span class="nav-dot"></span>常见问答</button>
+        <button type="button" class="nav-item" data-section="attachments"><span class="nav-dot"></span>简历附件</button>
+        <button type="button" class="nav-item" data-section="settings"><span class="nav-dot"></span>设置与数据</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="completion">
+          <div class="completion-head">
+            <span>资料完整度</span>
+            <strong id="completion-value">0%</strong>
+          </div>
+          <div class="completion-bar"><span id="completion-fill"></span></div>
+          <p class="completion-detail" id="completion-detail">已填写 0/18 项常用资料</p>
+          <p class="completion-missing" id="completion-missing">缺：姓名、手机、邮箱</p>
+        </div>
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.4c0 4.2-2.9 7.5-7 9.1-4.1-1.6-7-4.9-7-9.1V6l7-2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.2 12 1.9 1.9 3.8-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>资料只保存在本机 Chrome，不上传服务器</span>
+        </div>
+        <div class="version" id="version-label">v0.6.1</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="section-title">基本信息</h1>
+          <p id="section-desc">姓名、联系方式、证件和现居地址，是最常被招聘表单问到的内容。</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="save-status" id="save-status"><span class="status-dot"></span>已保存</span>
+          <button type="button" class="btn btn-ghost" id="btn-import">导入资料</button>
+          <button type="button" class="btn btn-ghost" id="btn-export">导出资料</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+      </header>
+
+      <div class="conflict-banner" id="conflict-banner" hidden>
+        <div>
+          <strong>检测到另一个资料库页面更新了资料</strong>
+          <span>当前修改还没有保存。请先选择加载最新，或明确用本页覆盖。</span>
+        </div>
+        <div class="conflict-actions">
+          <button type="button" class="btn btn-ghost" id="btn-conflict-reload">加载最新</button>
+          <button type="button" class="btn btn-danger-soft" id="btn-conflict-overwrite">用本页覆盖</button>
+        </div>
+      </div>
+
+      <div class="content">
+        <section class="section is-active" id="section-basic" data-title="基本信息" data-desc="姓名、联系方式、证件和现居地址，是最常被招聘表单问到的内容。">
+          <div class="import-card">
+            <div class="import-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M8.5 8.5 12 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15.5v2A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="import-copy">
+              <div class="import-title">从简历文件快速开始 <span>推荐</span></div>
+              <p>上传 PDF / Word / TXT，先解析预览，确认后才会写入资料库。解析只在本机完成。</p>
+            </div>
+            <div class="import-actions">
+              <button type="button" class="btn btn-primary" id="btn-parse-resume">选择简历文件</button>
+              <button type="button" class="btn btn-ghost" id="btn-paste-resume">粘贴文本</button>
+            </div>
+            <input type="file" id="resume-parse-file" accept=".pdf,.docx,.txt,.md" hidden>
+          </div>
+
+          <div class="section-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.5v5M12 7.6v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span>带 <strong>必填</strong> 标记的是最常用的字段，其余留空也不影响使用。</span>
+          </div>
+
+          <div class="section-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.5 6.8v5.4c0 4.2 3.1 7.2 7.5 8.3 4.4-1.1 7.5-4.1 7.5-8.3V6.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>访问范围：</strong>为适配公司官网、ATS 和第三方招聘网站，脚本会注入所有 http/https 页面；只读取当前页面的表单字段，资料保存在本机，不上传。可在扩展弹窗里关闭当前网站。</span>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>身份信息</h2>
+                <p>用于姓名、性别、出生日期、学历相关的基础字段。</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">姓名 <em>必填</em></span>
+                <input class="input" data-path="basic.name" placeholder="例如：张三" autocomplete="off">
+              </label>
+              <div class="field">
+                <span class="field-label">英文名
+                  <button type="button" class="field-link" id="btn-gen-english">用拼音</button>
+                </span>
+                <input class="input" data-path="basic.englishName" placeholder="例如：San Zhang" autocomplete="off">
+                <span class="field-hint">可手动填写常用英文名，或按拼音生成西式顺序</span>
+              </div>
+              <label class="field">
+                <span class="field-label">姓 / Last name</span>
+                <input class="input" data-path="basic.lastName" placeholder="外企表单拆开填写时使用" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">名 / First name</span>
+                <input class="input" data-path="basic.firstName" placeholder="外企表单拆开填写时使用" autocomplete="off">
+              </label>
+              <div class="field">
+                <span class="field-label">姓名拼音
+                  <button type="button" class="field-link" id="btn-gen-pinyin">自动生成</button>
+                </span>
+                <input class="input" data-path="basic.namePinyin" placeholder="例如：Zhang San" autocomplete="off">
+                <span class="field-hint">填写中文姓名后自动更新；手动修改后不再覆盖</span>
+              </div>
+              <label class="field">
+                <span class="field-label">姓名首字母</span>
+                <input class="input" data-path="basic.nameInitials" placeholder="例如：ZS" autocomplete="off">
+                <span class="field-hint">拼音首字母，用于“姓名缩写”类字段</span>
+              </label>
+              <label class="field">
+                <span class="field-label">性别</span>
+                <select class="input" data-path="basic.gender">
+                  <option value="">未选择</option>
+                  <option value="男">男</option>
+                  <option value="女">女</option>
+                  <option value="其他">其他</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">出生日期</span>
+                <input class="input" type="date" data-path="basic.birthday" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">年龄</span>
+                <input class="input" id="age-display" placeholder="根据出生日期自动计算" disabled>
+              </label>
+              <label class="field">
+                <span class="field-label">国籍</span>
+                <input class="input" data-path="basic.nationality" placeholder="中国" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">民族</span>
+                <input class="input" data-path="basic.ethnicity" placeholder="例如：汉族" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">政治面貌</span>
+                <select class="input" data-path="basic.politics">
+                  <option value="">未选择</option>
+                  <option value="群众">群众</option>
+                  <option value="共青团员">共青团员</option>
+                  <option value="中共预备党员">中共预备党员</option>
+                  <option value="中共党员">中共党员</option>
+                  <option value="民主党派">民主党派</option>
+                  <option value="无党派人士">无党派人士</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">婚姻状况</span>
+                <select class="input" data-path="basic.maritalStatus">
+                  <option value="">未选择</option>
+                  <option value="未婚">未婚</option>
+                  <option value="已婚">已婚</option>
+                  <option value="离异">离异</option>
+                  <option value="其他">其他</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">当前状态</span>
+                <select class="input" data-path="basic.currentStatus">
+                  <option value="">未选择</option>
+                  <option value="在校">在校</option>
+                  <option value="在职">在职</option>
+                  <option value="离职">离职</option>
+                  <option value="待业">待业</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">身份证号</span>
+                <input class="input" data-path="basic.idNumber" placeholder="仅保存在本机" autocomplete="off">
+                <span class="field-hint">敏感信息，弹层里会打码显示</span>
+              </label>
+              <label class="field">
+                <span class="field-label">身份证有效期</span>
+                <input class="input" data-path="basic.idExpiry" placeholder="例如：2035-12-31" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">身高</span>
+                <input class="input" data-path="basic.height" placeholder="例如：175cm" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">体重</span>
+                <input class="input" data-path="basic.weight" placeholder="例如：65kg" autocomplete="off">
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>联系方式</h2>
+                <p>手机和邮箱是网申里最常重复填写的两项。</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">手机 <em>必填</em></span>
+                <input class="input" data-path="basic.phone" placeholder="例如：13800138000" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">邮箱 <em>必填</em></span>
+                <input class="input" data-path="basic.email" placeholder="例如：name@example.com" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">微信</span>
+                <input class="input" data-path="basic.wechat" placeholder="微信号" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">QQ</span>
+                <input class="input" data-path="basic.qq" placeholder="QQ 号" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">紧急联系人</span>
+                <input class="input" data-path="basic.emergencyContact" placeholder="姓名" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">紧急联系人电话</span>
+                <input class="input" data-path="basic.emergencyPhone" placeholder="手机号" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">与本人关系</span>
+                <input class="input" data-path="basic.emergencyRelation" placeholder="例如：父亲" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">GitHub</span>
+                <input class="input" data-path="basic.github" placeholder="https://github.com/..." autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">LinkedIn</span>
+                <input class="input" data-path="basic.linkedin" placeholder="https://www.linkedin.com/in/..." autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">个人网站 / 作品集</span>
+                <input class="input" data-path="basic.website" placeholder="https://..." autocomplete="off">
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>现居地址</h2>
+                <p>省市区分开填，方便匹配带级联选择器的表单。</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">国家</span>
+                <input class="input" data-path="basic.country" placeholder="中国" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">省份</span>
+                <input class="input" data-path="basic.province" placeholder="例如：广东省" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">城市</span>
+                <input class="input" data-path="basic.city" placeholder="例如：深圳市" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">区县</span>
+                <input class="input" data-path="basic.district" placeholder="例如：南山区" autocomplete="off">
+              </label>
+              <label class="field field-full">
+                <span class="field-label">详细地址</span>
+                <input class="input" data-path="basic.address" placeholder="街道、门牌号等" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">邮政编码</span>
+                <input class="input" data-path="basic.postalCode" placeholder="例如：518000" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">籍贯</span>
+                <input class="input" data-path="basic.hometown" placeholder="例如：湖南长沙" autocomplete="off">
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="section-education" data-title="教育经历" data-desc="从最高学历开始填写。多段经历会自动生成带编号的候选资料。">
+          <div class="section-toolbar is-compact">
+            <div class="toolbar-meta" id="education-count">0 条经历</div>
+            <button type="button" class="btn btn-primary" id="btn-add-education">添加教育经历</button>
+          </div>
+          <div class="repeat-list" id="education-list"></div>
+        </section>
+
+        <section class="section" id="section-work" data-title="工作经历" data-desc="按最近一份工作开始填写；结束时间留空表示“至今”。">
+          <div class="section-toolbar is-compact">
+            <div class="toolbar-meta" id="work-count">0 条经历</div>
+            <button type="button" class="btn btn-primary" id="btn-add-work">添加工作经历</button>
+          </div>
+          <div class="repeat-list" id="work-list"></div>
+        </section>
+
+        <section class="section" id="section-projects" data-title="项目经历" data-desc="项目名称、角色和描述，适合技术岗、产品岗和实习申请。">
+          <div class="section-toolbar is-compact">
+            <div class="toolbar-meta" id="project-count">0 个项目</div>
+            <button type="button" class="btn btn-primary" id="btn-add-project">添加项目经历</button>
+          </div>
+          <div class="repeat-list" id="project-list"></div>
+        </section>
+
+        <section class="section" id="section-intention" data-title="求职意向" data-desc="期望岗位、城市、薪资和到岗时间，用于“求职意向”类字段。">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>求职意向</h2>
+                <p>这些值会优先匹配带有“期望 / 意向 / 应聘 / 申请”字样的字段。</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">意向岗位</span>
+                <input class="input" data-path="intention.position" placeholder="例如：后端开发实习生" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">期望城市</span>
+                <input class="input" data-path="intention.city" placeholder="例如：深圳" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">期望薪资</span>
+                <input class="input" data-path="intention.salary" placeholder="例如：200-300 元/天" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">求职类型</span>
+                <select class="input" data-path="intention.jobType">
+                  <option value="">未选择</option>
+                  <option value="实习">实习</option>
+                  <option value="全职">全职</option>
+                  <option value="兼职">兼职</option>
+                  <option value="校园招聘">校园招聘</option>
+                  <option value="社会招聘">社会招聘</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">到岗时间</span>
+                <input class="input" data-path="intention.availability" placeholder="例如：随时到岗 / 2026-11" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">期望行业</span>
+                <input class="input" data-path="intention.industry" placeholder="例如：互联网 / 人工智能" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">工作年限</span>
+                <input class="input" data-path="intention.experienceYears" placeholder="例如：应届生 / 2 年" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">当前薪资</span>
+                <input class="input" data-path="intention.currentSalary" placeholder="可选" autocomplete="off">
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="section-qa" data-title="常见问答" data-desc="把反复出现的开放题答案存下来，之后在弹层里一键填入。">
+          <div class="section-toolbar is-compact">
+            <div class="toolbar-meta" id="qa-count">0 条问答</div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-ghost" id="btn-add-qa-templates">添加常用问题</button>
+              <button type="button" class="btn btn-primary" id="btn-add-qa">添加问答</button>
+            </div>
+          </div>
+          <div class="repeat-list" id="qa-list"></div>
+        </section>
+
+        <section class="section" id="section-attachments" data-title="简历附件" data-desc="上传一份简历文件，之后可以一键填入网申的文件上传框。">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>简历附件</h2>
+                <p>支持 PDF、Word 和常见图片格式，建议 10MB 以内。</p>
+              </div>
+            </div>
+            <div class="upload-zone" id="resume-drop">
+              <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" hidden>
+              <div class="upload-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M8.5 8.5 12 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15.5v2A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <div class="upload-copy">
+                <strong>选择简历文件，或拖到这里</strong>
+                <span>文件只保存在本机，不会上传到任何服务器</span>
+              </div>
+              <button type="button" class="btn btn-ghost" id="btn-choose-resume">选择文件</button>
+            </div>
+            <div class="file-card" id="resume-info" hidden>
+              <div class="file-icon">PDF</div>
+              <div class="file-copy">
+                <strong id="resume-name">resume.pdf</strong>
+                <span id="resume-meta">0 KB</span>
+              </div>
+              <button type="button" class="btn btn-danger-ghost" id="btn-remove-resume">移除</button>
+            </div>
+            <div class="hint-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.5v5M12 7.6v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              <span>在招聘页面点击扩展图标，可以使用“填入简历附件”把文件写入本页上传框；也可以在文件框旁的“填”按钮里选择。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="section-settings" data-title="设置与数据" data-desc="调整填写行为、管理站点、导入导出和清理本地数据。">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>填写行为</h2>
+                <p>只影响你的浏览器，不会修改招聘网站。</p>
+              </div>
+            </div>
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span class="toggle-copy"><strong>点击空白输入框时自动弹出</strong><span>不想要打扰时可以关闭，改用输入框旁的“填”按钮。</span></span>
+                <input type="checkbox" data-setting="autoOpen">
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+              <label class="toggle-row">
+                <span class="toggle-copy"><strong>在输入框旁显示“填”按钮</strong><span>聚焦任意可填写字段时出现，点击打开资料选项。</span></span>
+                <input type="checkbox" data-setting="showTrigger">
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+              <label class="toggle-row">
+                <span class="toggle-copy"><strong>记住字段与资料的对应关系</strong><span>同一个网站下次填写时，会把上次选择的资料排在推荐第一位。</span></span>
+                <input type="checkbox" data-setting="learnMappings">
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+              <label class="toggle-row">
+                <span class="toggle-copy"><strong>登录 / 注册表单中隐藏填表按钮</strong><span>避免在登录页遮挡账号输入框。</span></span>
+                <input type="checkbox" data-setting="skipLoginForms">
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>站点管理</h2>
+                <p>被关闭的站点不会显示任何填表 UI。</p>
+              </div>
+            </div>
+            <div id="disabled-domains" class="domain-list"></div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ghost" id="btn-clear-domains">恢复所有站点</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>数据管理</h2>
+                <p>导出的 JSON 包含个人信息，请妥善保管。</p>
+              </div>
+            </div>
+            <div class="data-actions">
+              <button type="button" class="btn btn-ghost" id="btn-export-2">导出全部资料</button>
+              <button type="button" class="btn btn-ghost" id="btn-import-2">导入资料</button>
+              <button type="button" class="btn btn-ghost" id="btn-demo">载入测试数据（假）</button>
+              <button type="button" class="btn btn-ghost" id="btn-reset-mappings">重置字段记忆</button>
+              <button type="button" class="btn btn-danger-ghost" id="btn-clear-all">清空全部资料</button>
+            </div>
+          </div>
+
+          <div class="card help-card">
+            <div class="card-head">
+              <div>
+                <h2>使用方法</h2>
+                <p>三步开始，不需要任何配置。</p>
+              </div>
+            </div>
+            <ol class="help-list">
+              <li><span class="step-number">1</span><div><strong>填好资料库</strong><p>至少填写姓名、手机、邮箱，再补充教育经历和常见问答。</p></div></li>
+              <li><span class="step-number">2</span><div><strong>打开招聘网站</strong><p>点击任意输入框，旁边会出现“填”按钮；空白字段会自动弹出资料选项。</p></div></li>
+              <li><span class="step-number">3</span><div><strong>选择并检查</strong><p>点选资料即可填入，右下角提示可以撤销；最后仍然由你本人检查并提交。</p></div></li>
+            </ol>
+            <div class="shortcut-row"><span>随时打开资料面板</span><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>F</kbd></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="storage-error" id="storage-error" hidden>
+    <div class="storage-error-card" role="alertdialog" aria-modal="true" aria-labelledby="storage-error-title">
+      <div class="storage-error-icon">!</div>
+      <h2 id="storage-error-title">无法读取资料库</h2>
+      <p>为避免用空白资料覆盖已有内容，资料库已进入只读状态，保存功能已暂停。请确认扩展仍有存储权限，然后重试。</p>
+      <button type="button" class="btn btn-primary" id="btn-retry-load">重新读取</button>
+    </div>
+  </div>
+
+  <div class="import-modal" id="paste-modal" hidden>
+    <div class="import-backdrop" id="paste-backdrop"></div>
+    <div class="import-dialog" role="dialog" aria-modal="true" aria-labelledby="paste-title" tabindex="-1">
+      <header class="import-head">
+        <div>
+          <h2 id="paste-title">粘贴简历文本</h2>
+          <p>从 PDF、Word 或网页复制文本，粘贴到这里解析；先预览，确认后才保存。</p>
+        </div>
+        <button type="button" class="icon-close" id="btn-paste-close" title="关闭" aria-label="关闭">×</button>
+      </header>
+      <div class="import-body">
+        <textarea class="paste-textarea" id="paste-text" placeholder="在这里粘贴简历文本，例如：姓名、手机、教育经历、工作经历、自我评价……"></textarea>
+      </div>
+      <footer class="import-foot">
+        <span class="import-selected">适合扫描版 PDF 或无法上传文件的情况</span>
+        <button type="button" class="btn btn-ghost" id="btn-paste-cancel">取消</button>
+        <button type="button" class="btn btn-primary" id="btn-paste-parse">解析文本</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="import-modal" id="import-modal" hidden>
+    <div class="import-backdrop" id="import-backdrop"></div>
+    <div class="import-dialog" role="dialog" aria-modal="true" aria-labelledby="import-title" tabindex="-1">
+      <header class="import-head">
+        <div>
+          <h2 id="import-title">从简历文件导入</h2>
+          <p id="import-subtitle">解析后先预览，确认才会写入资料库。</p>
+        </div>
+        <button type="button" class="icon-close" id="btn-import-close" title="关闭" aria-label="关闭">×</button>
+      </header>
+      <div class="import-body" id="import-body"></div>
+      <footer class="import-foot">
+        <button type="button" class="btn btn-ghost" id="btn-import-select-all">全选 / 全不选</button>
+        <span class="import-selected" id="import-selected">已选 0 项</span>
+        <button type="button" class="btn btn-ghost" id="btn-import-cancel">取消</button>
+        <button type="button" class="btn btn-primary" id="btn-import-apply" disabled>导入选中项</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/pinyin-pro.min.js"></script>
+  <script src="../content/shared.js"></script>
+  <script src="options.js"></script>
+  <script src="resume-import.js"></script>
+</body>
+</html>

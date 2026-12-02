@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>示例网申表单 · ResumeFiller 测试页</title>
+  <link rel="stylesheet" href="test.css">
+</head>
+<body>
+  <header class="page-head">
+    <div class="head-inner">
+      <div class="head-brand">
+        <div class="head-logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7.2L19 8.55V19.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-14A1.75 1.75 0 0 1 6.75 3.75H7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.9v4.9h4.7M8.5 13h7M8.5 16.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <strong>示例网申表单</strong>
+          <span>用于验证通用字段识别、React 受控输入、自定义下拉、iframe、Shadow DOM</span>
+        </div>
+      </div>
+      <div class="head-status" id="rf-status">等待填表助手注入…</div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="main-column">
+      <form id="application-form" autocomplete="off" novalidate>
+        <section class="form-card">
+          <div class="form-card-head">
+            <div>
+              <h2>基本信息</h2>
+              <p>模拟企业网申的常见字段，包含不同标签写法和组件类型。</p>
+            </div>
+            <span class="req-note">* 为测试重点</span>
+          </div>
+
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="form-label">姓名 <em>*</em></span>
+              <input class="control" id="name" name="name" placeholder="请输入姓名">
+            </label>
+            <div class="form-field">
+              <label class="form-label" for="phone">手机号码 <em>*</em></label>
+              <input class="control" id="phone" name="phone" placeholder="请输入手机号码">
+            </div>
+            <div class="form-field">
+              <span class="form-label">姓名拼音</span>
+              <input class="control" id="name-pinyin" name="namePinyin" placeholder="请输入姓名拼音">
+            </div>
+            <div class="form-field">
+              <span class="form-label">姓名拼音（小写连写）</span>
+              <input class="control" id="name-pinyin-compact" name="namePinyinCompact" placeholder="例如：zhangsan">
+            </div>
+            <div class="form-field">
+              <span class="form-label">姓名首字母</span>
+              <input class="control" id="name-initials" name="nameInitials" placeholder="例如：ZS">
+            </div>
+            <div class="form-field">
+              <span class="form-label">电子邮箱 <em>*</em></span>
+              <input class="control" id="email" name="email" placeholder="请输入电子邮箱">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="id-number">身份证号</label>
+              <input class="control" id="id-number" name="idNumber" placeholder="请输入身份证号">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="birthday">出生日期</label>
+              <input class="control" id="birthday" name="birthday" type="date">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="birth-year">出生年份</label>
+              <input class="control" id="birth-year" name="birthYear" placeholder="例如：2002">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="phone-code">手机国家区号</label>
+              <select class="control" id="phone-code" name="phoneCode">
+                <option value="">请选择区号</option>
+                <option value="+86">+86</option>
+                <option value="+1">+1</option>
+                <option value="+44">+44</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="city">现居城市</label>
+              <input class="control" id="city" name="city" placeholder="请输入现居城市">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">性别 <em>*</em></span>
+            <div class="radio-row" role="radiogroup" aria-label="性别">
+              <label class="radio"><input type="radio" name="gender" value="男"><span>男</span></label>
+              <label class="radio"><input type="radio" name="gender" value="女"><span>女</span></label>
+              <label class="radio"><input type="radio" name="gender" value="其他"><span>其他</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="form-card-head">
+            <div>
+              <h2>教育经历</h2>
+              <p>包含原生下拉、Ant Design 风格下拉、Element 风格下拉和 React 受控输入。</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <table class="table-form">
+              <tbody>
+                <tr>
+                  <th><label for="school">毕业院校</label></th>
+                  <td><input class="control" id="school" name="school" placeholder="请输入毕业院校"></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="form-field">
+              <label class="form-label" for="major">专业</label>
+              <input class="control" id="major" name="major" placeholder="请输入专业">
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">学历（原生下拉）</span>
+              <select class="control" id="degree" name="degree">
+                <option value="">请选择学历</option>
+                <option value="大专">大专</option>
+                <option value="本科">本科</option>
+                <option value="硕士">硕士</option>
+                <option value="博士">博士</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">最高学历（Ant Design 风格）</span>
+              <div class="ant-select" id="ant-degree" role="combobox" aria-haspopup="listbox" aria-expanded="false" tabindex="0">
+                <div class="ant-select-selector">
+                  <span class="ant-select-selection-placeholder">请选择最高学历</span>
+                </div>
+              </div>
+              <div class="ant-select-dropdown" id="ant-degree-dropdown" hidden>
+                <div class="ant-select-item-option" role="option" data-value="大专">大专</div>
+                <div class="ant-select-item-option" role="option" data-value="本科">本科</div>
+                <div class="ant-select-item-option" role="option" data-value="硕士">硕士</div>
+                <div class="ant-select-item-option" role="option" data-value="博士">博士</div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">学校（React 受控输入）</span>
+              <input class="control" id="controlled-school" name="controlledSchool" placeholder="这个输入框会模拟 React 受控组件">
+              <span class="field-small">当前受控 state：<b id="controlled-state">（空）</b></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="graduation">毕业时间</label>
+              <input class="control" id="graduation" name="graduation" type="month">
+            </div>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="form-card-head">
+            <div>
+              <h2>求职意向</h2>
+              <p>Element 风格城市下拉、到岗时间和开放题。</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <span class="form-label">期望岗位</span>
+              <input class="control" id="position" name="position" placeholder="请输入期望岗位">
+            </div>
+            <div class="form-field">
+              <span class="form-label">期望城市（Element 风格）</span>
+              <div class="el-select" id="el-city" role="combobox" aria-haspopup="listbox" aria-expanded="false" tabindex="0">
+                <span class="el-select__placeholder">请选择期望城市</span>
+              </div>
+              <div class="el-select-dropdown" id="el-city-dropdown" hidden>
+                <ul>
+                  <li class="el-select-dropdown__item" role="option">北京</li>
+                  <li class="el-select-dropdown__item" role="option">上海</li>
+                  <li class="el-select-dropdown__item" role="option">深圳</li>
+                  <li class="el-select-dropdown__item" role="option">杭州</li>
+                </ul>
+              </div>
+            </div>
+            <div class="form-field">
+              <span class="form-label">期望薪资</span>
+              <input class="control" id="salary" name="salary" placeholder="例如：200-300 元/天">
+            </div>
+            <div class="form-field">
+              <span class="form-label">到岗时间</span>
+              <input class="control" id="availability" name="availability" placeholder="例如：随时到岗">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">自我介绍</span>
+            <textarea class="control textarea" id="intro" name="intro" placeholder="请输入自我介绍"></textarea>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">个人优势（contenteditable）</span>
+            <div class="editor" id="strengths" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="点击这里输入个人优势"></div>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">简历附件</span>
+            <input class="control file-input" id="resume" name="resume" type="file" accept=".pdf,.doc,.docx">
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <span class="form-label">头像照片</span>
+              <input class="control file-input" id="avatar" name="avatar" type="file" accept="image/*">
+            </div>
+            <div class="form-field">
+              <span class="form-label">作品集附件</span>
+              <input class="control file-input" id="portfolio" name="portfolio" type="file" accept=".pdf,.zip">
+            </div>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="form-card-head">
+            <div>
+              <h2>跨文档与动态字段</h2>
+              <p>测试 iframe、Shadow DOM 和 SPA 动态添加的字段。</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <span class="form-label">iframe 内表单</span>
+              <iframe class="frame" src="frame.html" title="iframe 测试表单"></iframe>
+            </div>
+            <div class="form-field">
+              <span class="form-label">Shadow DOM 内邮箱</span>
+              <div id="shadow-host" class="shadow-host"></div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">动态添加的字段</span>
+            <div id="dynamic-fields" class="dynamic-fields"></div>
+            <button type="button" class="btn btn-light" id="btn-add-field">添加一个“期望行业”字段</button>
+          </div>
+        </section>
+      </form>
+    </div>
+
+    <aside class="side-column">
+      <div class="side-card">
+        <h3>测试状态</h3>
+        <div class="status-list">
+          <div class="status-row"><span>填表助手</span><b id="inject-status">检查中</b></div>
+          <div class="status-row"><span>最近事件</span><b id="event-count">0</b></div>
+          <div class="status-row"><span>当前焦点</span><b id="focus-label">—</b></div>
+        </div>
+        <p class="side-tip">点击左侧输入框，应该出现资料选项；选择后输入框会被高亮。</p>
+      </div>
+
+      <div class="side-card">
+        <h3>事件日志</h3>
+        <div class="event-log" id="event-log"></div>
+        <button type="button" class="btn btn-light" id="btn-clear-log">清空日志</button>
+      </div>
+
+      <div class="side-card warning-card">
+        <h3>仅供本地测试</h3>
+        <p>这个页面使用假数据，不会提交到任何服务器。测试前请在扩展资料库里填好资料，或载入演示数据。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="test.js"></script>
+</body>
+</html>
